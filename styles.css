@@ -268,8 +268,8 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: clamp(2.45rem, 5vw, 4.15rem);
-  line-height: 1.04;
+  font-size: clamp(2.0rem, 4.8vw, 4.15rem);
+  line-height: 1.06;
   font-weight: 700;
 }
 
@@ -308,6 +308,18 @@ h3 {
   align-items: center;
 }
 
+.hero-copy,
+.hero-stage,
+.mode-card,
+.mode-terminal,
+.case-picker,
+.inspector-pane,
+.dl-box,
+.arch-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .hero-copy {
   display: flex;
   flex-direction: column;
@@ -344,7 +356,14 @@ h3 {
   font-family: var(--font-mono);
   color: var(--ink-primary);
   font-size: 0.76rem;
+  overflow-wrap: anywhere;
   word-break: break-all;
+}
+
+.btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .hero-stage {
@@ -585,6 +604,8 @@ h3 {
 
 .mode-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--bg-sand);
   border: 1px solid var(--border-hairline);
   border-radius: var(--r-md);
