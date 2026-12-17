@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentTrace — Interactive 3D Forensic Keynote</title>
+  <meta name="description" content="Interactive motion keynote presentation for AgentTrace Dual-Mode Linux Forensic Attribution with realistic 3D Orange & Forest Green sculptures and live forensic simulators.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #faf7f2;
+      --ivory-deep: #f2ebe0;
+      --ink: #161816;
+      --muted: #505650;
+      --hairline: #ddd5c7;
+
+      /* Dual Signature Palette: Forest Forensic Green + Burnt Signal Orange */
+      --green: #0f5132;
+      --green-mid: #15803d;
+      --green-tint: #e8f3ec;
+      --orange: #c2410c;
+      --orange-vivid: #ea580c;
+      --orange-tint: #fff0e5;
+
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--ivory); color: var(--ink);
+      font-family: var(--font-body); -webkit-font-smoothing: antialiased;
+    }
+
+    /* Presentation Stage */
+    .deck {
+      position: relative; width: 100vw; height: 100vh; overflow: hidden;
+    }
+
+    .slide {
+      position: absolute; inset: 0;
+      display: grid;
+      opacity: 0; pointer-events: none;
+      transform: translate3d(42px, 0, 0) scale(0.985);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+      padding: clamp(32px, 4.5vw, 64px) clamp(32px, 5vw, 80px) 84px;
+      background: var(--ivory);
+    }
+
+    .slide.is-active {
+      opacity: 1; pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 2;
+    }
+
+    .slide.is-prev {
+      opacity: 0; transform: translate3d(-42px, 0, 0) scale(0.985);
+    }
+
+    /* Kinetic staggered text entrances when slide becomes active */
+    .slide [data-anim] {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.is-active [data-anim] { opacity: 1; transform: translateY(0); }
+    .slide.is-active [data-anim="1"] { transition-delay: 60ms; }
+    .slide.is-active [data-anim="2"] { transition-delay: 140ms; }
+    .slide.is-active [data-anim="3"] { transition-delay: 220ms; }
+    .slide.is-active [data-anim="4"] { transition-delay: 300ms; }
+
+    /* Shared Typography — Zero card borders, pure magazine hierarchy */
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .kicker.is-orange { color: var(--orange); }
+    .kicker.is-green { color: var(--green); }
+    .kicker-line { width: 28px; height: 2px; background: currentColor; display: inline-block; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display); margin: 0; letter-spacing: -0.035em; line-height: 1.03;
+    }
+    .display-xl { font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 700; }
+    .display-lg { font-size: clamp(2.1rem, 4.2vw, 3.6rem); font-weight: 700; }
+    .display-md { font-size: clamp(1.35rem, 2.2vw, 1.9rem); font-weight: 600; }
+    .sub-copy {
+      font-size: clamp(1rem, 1.35vw, 1.24rem); color: var(--muted);
+      line-height: 1.5; max-width: 48ch; margin: 16px 0 0;
+    }
+    .c-orange { color: var(--orange); }
+    .c-green { color: var(--green); }
+
+    /* Floating Realistic 3D Art — Borderless Blend onto Warm Ivory */
+    .art-bleed {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-figure {
+      width: 100%; height: 100%; object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.03);
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* SLIDE 1 — Full-bleed 3D Cover */
+    .s1 { padding: 0; align-items: center; }
+    .s1-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: right center;
+    }
+    .s1-content {
+      position: relative; z-index: 3; max-width: 56%;
+      padding: clamp(36px, 5vw, 84px);
+    }
+    .s1-dual-bar {
+      display: flex; width: 140px; height: 4px; margin: 28px 0 22px; overflow: hidden;
+    }
+    .s1-dual-bar span:first-child { flex: 1; background: var(--green); }
+    .s1-dual-bar span:last-child { flex: 1; background: var(--orange); }
+    .s1-meta {
+      font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 22px;
+    }
+
+    /* SLIDE 2 — Two Actors One UID (Museum Sculpture + Floating Pointer Lines) */
+    .s2 { grid-template-rows: auto 1fr auto; gap: 12px; }
+    .s2-stage {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 0;
+    }
+    .s2-stage img {
+      max-height: 100%; max-width: 88%; object-fit: contain; mix-blend-mode: multiply;
+    }
+    .callout {
+      position: absolute; max-width: 240px;
+      font-size: 0.9rem; line-height: 1.35;
+    }
+    .callout strong {
+      display: block; font-family: var(--font-display); font-size: 1.12rem; margin-bottom: 4px;
+    }
+    .callout-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
+      vertical-align: middle;
+    }
+    .c-left { left: 2%; top: 14%; border-left: 3px solid var(--green); padding-left: 14px; }
+    .c-mid { left: 50%; top: 4%; transform: translateX(-50%); text-align: center; }
+    .c-right { right: 2%; top: 14%; border-right: 3px solid var(--orange); padding-right: 14px; text-align: right; }
+    .s2-bottom {
+      border-top: 1px solid var(--hairline); padding-top: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 1.05rem; font-weight: 500;
+    }
+
+    /* SLIDE 3 — Four Guarantees Manifesto (Zero Cards — Giant Numerals + Hairlines) */
+    .s3 { grid-template-rows: auto 1fr; gap: 24px; }
+    .manifesto-list {
+      display: grid; grid-template-rows: repeat(4, 1fr); align-self: stretch;
+    }
+    .manifesto-row {
+      display: grid; grid-template-columns: 110px 1fr 1.2fr; align-items: center; gap: 28px;
+      border-top: 1px solid var(--hairline); padding: 14px 0;
+    }
+    .manifesto-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .m-num { font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 700; line-height: 1; }
+    .m-title { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.65rem); font-weight: 600; }
+    .m-desc { font-size: clamp(0.95rem, 1.15vw, 1.08rem); color: var(--muted); }
+
+    /* SLIDE 4 — Interactive Animated 5-Stage Pipeline */
+    .s4 { grid-template-rows: auto 1fr auto; gap: 22px; }
+    .pipe-wrap { display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+    .pipe-nodes {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative;
+    }
+    .pipe-track {
+      position: absolute; left: 6%; right: 6%; top: 28px; height: 3px;
+      background: var(--hairline); z-index: 0; overflow: hidden;
+    }
+    .pipe-pulse {
+      position: absolute; top: 0; left: -25%; width: 25%; height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--orange-vivid));
+      animation: flowPulse 3.2s linear infinite;
+    }
+    @keyframes flowPulse { to { left: 105%; } }
+    .pipe-btn {
+      position: relative; z-index: 1; background: transparent; border: 0;
+      text-align: left; padding: 0; cursor: pointer;
+    }
+    .pipe-dot {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-weight: 600; font-size: 0.92rem;
+      background: var(--ivory); border: 2px solid var(--hairline); color: var(--ink);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .pipe-btn.is-active .pipe-dot {
+      background: var(--orange); border-color: var(--orange); color: #ffffff;
+    }
+    .pipe-btn:nth-child(even).is-active .pipe-dot {
+      background: var(--green); border-color: var(--green); color: #ffffff;
+    }
+    .pipe-label {
+      display: block; margin-top: 14px;
+      font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--ink);
+    }
+    .pipe-short { display: block; margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
+    .pipe-readout {
+      border-top: 2px solid var(--ink); padding-top: 20px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: baseline;
+    }
+    .pipe-code {
+      font-family: var(--font-mono); font-size: 0.86rem; color: var(--green);
+      line-height: 1.6;
+    }
+
+    /* SLIDE 5 — Full-Bleed Dual-Color Interactive Split (Forest Green vs Burnt Orange) */
+    .s5 { padding: 0; grid-template-columns: 1fr 1fr; }
+    .split-half {
+      padding: clamp(40px, 5vw, 72px) clamp(32px, 4.5vw, 64px) 92px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: flex-grow 350ms ease, filter 250ms ease;
+    }
+    .split-green { background: var(--green); color: #f6fbf8; }
+    .split-orange { background: var(--orange); color: #fffaf5; }
+    .split-half .kicker { color: rgba(255,255,255,0.82); }
+    .split-half h2 { color: #ffffff; margin-top: 12px; }
+    .split-list {
+      list-style: none; padding: 0; margin: 28px 0;
+      display: flex; flex-direction: column; gap: 16px;
+      font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+    }
+    .split-list li {
+      border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px;
+    }
+    .split-stat {
+      font-family: var(--font-mono); font-size: 0.88rem;
+      color: rgba(255,255,255,0.88); border-left: 3px solid rgba(255,255,255,0.65); padding-left: 14px;
+    }
+
+    /* SLIDE 6 — Exploded Ext4 Disk 3D Art + Floating Forensic Crosshairs */
+    .s6 { grid-template-columns: 0.82fr 1.18fr; gap: 28px; align-items: center; }
+    .s6-art { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .s6-art img { max-height: 82vh; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .float-tag {
+      position: absolute; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 4px; background: rgba(250, 247, 242, 0.94);
+      border-left: 3px solid var(--orange); color: var(--ink);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .float-tag.is-green { border-left-color: var(--green); }
+    .kv-lines { margin-top: 28px; display: flex; flex-direction: column; }
+    .kv-row {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 12px 0; border-top: 1px solid var(--hairline);
+      font-size: 0.96rem;
+    }
+    .kv-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .kv-k { color: var(--muted); font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; }
+    .kv-v { font-weight: 600; text-align: right; }
+
+    /* SLIDE 7 — 4-Signal Astrolabe 3D Sculpture */
+    .s7 { grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; }
+    .s7-art img { max-height: 76vh; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .signal-rows { margin-top: 24px; display: flex; flex-direction: column; }
+    .signal-item {
+      padding: 16px 0; border-top: 1px solid var(--hairline);
+      display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: baseline;
+    }
+    .signal-item:last-child { border-bottom: 1px solid var(--hairline); }
+    .signal-weight {
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
+    }
+    .signal-desc { grid-column: 1 / -1; margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+    /* SLIDE 8 — LIVE INTERACTIVE 4-SIGNAL SIMULATOR */
+    .s8 { grid-template-rows: auto 1fr; gap: 24px; }
+    .sim-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .sim-presets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .pill-btn {
+      border: 1px solid var(--hairline); background: transparent; color: var(--ink);
+      padding: 8px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .pill-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .sim-switch-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+      padding: 14px 0; border-top: 1px solid var(--hairline);
+    }
+    .sim-switch-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .seg-group { display: inline-flex; gap: 6px; }
+    .seg {
+      border: 1px solid var(--hairline); background: transparent; color: var(--muted);
+      padding: 6px 11px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; transition: all 140ms ease;
+    }
+    .seg.on-human { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .seg.on-agent { background: var(--orange); border-color: var(--orange); color: #ffffff; }
+    .seg.on-none { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+    .gauge-stage {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+      border-left: 2px solid var(--hairline); padding-left: 36px;
+    }
+    .verdict-giant {
+      font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4.4rem);
+      font-weight: 700; line-height: 1; letter-spacing: -0.04em;
+    }
+    .meter-track {
+      width: 100%; height: 14px; background: var(--ivory-deep);
+      display: flex; overflow: hidden; border-radius: 2px;
+    }
+    .meter-human { background: var(--green); transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .meter-agent { background: var(--orange); transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* SLIDE 9 — Real Kali Case Data Ribbon */
+    .s9 { grid-template-rows: auto auto 1fr; gap: 26px; }
+    .ribbon-bar {
+      width: 100%; height: 42px; display: flex; gap: 4px; overflow: hidden;
+    }
+    .ribbon-seg {
+      height: 100%; display: flex; align-items: center; padding-left: 14px;
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: #ffffff;
+      transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proof-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+      border-top: 1px solid var(--hairline); padding-top: 24px;
+    }
+    .proof-col { padding-left: 20px; }
+    .proof-col.is-green { border-left: 4px solid var(--green); }
+    .proof-col.is-orange { border-left: 4px solid var(--orange); }
+    .mono-line { font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+
+    /* SLIDE 10 — LIVE 1-BYTE TAMPER VAULT */
+    .s10 { grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; }
+    .s10-art img { max-height: 76vh; width: 100%; object-fit: contain; mix-blend-mode: multiply; transition: filter 260ms ease; }
+    .s10-art.is-tampered img { filter: sepia(0.35) saturate(1.8) hue-rotate(-25deg); }
+    .hash-live {
+      margin-top: 18px; padding: 14px 16px; font-family: var(--font-mono); font-size: 0.82rem;
+      border-left: 4px solid var(--green); background: var(--green-tint); color: var(--green);
+      word-break: break-all; transition: all 220ms ease;
+    }
+    .hash-live.is-tampered {
+      border-left-color: #b91c1c; background: #fee2e2; color: #991b1b;
+    }
+    .action-btn {
+      margin-top: 18px; border: 0; border-radius: 6px; padding: 12px 20px;
+      background: var(--orange); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; transition: background-color 140ms ease;
+    }
+    .action-btn:hover { background: #9a3412; }
+    .action-btn.is-reset { background: var(--green); }
+    .signal4-note {
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hairline);
+      font-size: 0.92rem; color: var(--muted);
+    }
+
+    /* SLIDE 11 — Evaluation Matrix */
+    .s11 { grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+    .matrix-table {
+      width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.95rem;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 16px 14px; border-bottom: 1px solid var(--hairline); text-align: left;
+    }
+    .matrix-table th {
+      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; color: var(--muted);
+    }
+
+    /* SLIDE 12 — Closing Split Spread */
+    .s12 { grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .closing-links {
+      margin-top: 28px; display: flex; flex-direction: column; gap: 14px;
+      font-family: var(--font-mono); font-size: 0.88rem;
+    }
+    .closing-links a {
+      color: var(--orange); text-decoration: none; font-weight: 600;
+      border-bottom: 1px solid var(--hairline); padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .closing-links a:hover { color: var(--green); }
+
+    /* Minimal Floating Presenter Dock */
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      height: 58px; padding: 0 clamp(20px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250, 247, 242, 0.92); border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+    }
+    .dock-progress {
+      position: absolute; top: -2px; left: 0; height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--orange-vivid));
+      transition: width 320ms ease;
+    }
+    .dock-controls { display: flex; align-items: center; gap: 8px; }
+    .dock-btn {
+      border: 1px solid var(--hairline); background: var(--ivory); color: var(--ink);
+      padding: 6px 12px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; transition: border-color 120ms ease, color 120ms ease;
+    }
+    .dock-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide [data-anim], .pipe-pulse, .meter-human, .meter-agent {
+        transition: none !important; animation: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .s1-content { max-width: 100%; background: rgba(250, 247, 242, 0.88); }
+      .s5, .s6, .s7, .s10, .s11, .s12, .sim-grid, .proof-split, .pipe-readout {
+        grid-template-columns: 1fr; overflow-y: auto;
+      }
+      .callout { position: static; max-width: none; margin: 6px 0; text-align: left; transform: none; }
+      .manifesto-row { grid-template-columns: 64px 1fr; }
+      .m-desc { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-label="AgentTrace Interactive Keynote Presentation">
+
+    <!-- SLIDE 01: Full-Bleed 3D Hero Cover -->
+    <section class="slide s1 is-active" data-title="Cover">
+      <img class="s1-bg" id="hero-parallax-art" src="/assets/art_01_hero_prism.jpg" alt="Photorealistic 3D sculpture of emerald green glass prisms, brushed burnt-orange disk platters, and ivory ceramic rings">
+      <div class="s1-content">
+        <span class="kicker is-green" data-anim="1"><span class="kicker-line"></span>University Digital Forensics Capstone</span>
+        <h1 class="display-xl" style="margin-top: 16px;" data-anim="2">AgentTrace</h1>
+        <p class="sub-copy" data-anim="3">
+          Proving whether a <strong class="c-green">Human</strong> or a local <strong class="c-orange">AI Agent</strong> acted on Linux — strictly read-only, with zero bytes altered.
+        </p>
+        <div class="s1-dual-bar" data-anim="3"><span></span><span></span></div>
+        <div class="s1-meta" data-anim="4">
+          <span>Mode A · Unmounted Ext4</span>
+          <span>Mode B · Live RAM Triage</span>
+          <span>4-Signal Explainable Engine</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: Two Actors, One UID (Full Sculpture + Pointer Annotations) -->
+    <section class="slide s2" data-title="The Attribution Problem">
+      <div data-anim="1">
+        <span class="kicker is-orange"><span class="kicker-line"></span>01 · The Forensic Crisis</span>
+        <h2 class="display-lg" style="margin-top: 8px;">One Linux UID. <span class="c-green">Two</span> completely different <span class="c-orange">actors.</span></h2>
+      </div>
+
+      <div class="s2-stage" data-anim="2">
+        <img src="/assets/art_02_two_actors.jpg" alt="3D sculpture of translucent emerald green glass human hand and burnt orange geometric AI polyhedron both converging into one steel pillar">
+        <div class="callout c-left">
+          <strong class="c-green">Human Operator</strong>
+          Interactive shell (<code style="font-family:var(--font-mono)">pts/0</code>), SSH logins, desktop file managers, thinking pauses.
+        </div>
+        <div class="callout c-mid">
+          <span style="font-family:var(--font-mono); font-size:0.84rem; font-weight:600; background:var(--ivory-deep); padding:4px 12px; border-radius:4px;">uid=1000 · Shared Account</span>
+        </div>
+        <div class="callout c-right">
+          <strong class="c-orange">Local AI Agent (OpenClaw)</strong>
+          Headless gateway (<code style="font-family:var(--font-mono)">tty=?</code>), automated tool bursts, API-driven file edits &amp; deletions.
+        </div>
+      </div>
+
+      <div class="s2-bottom" data-anim="3">
+        <span>Traditional Linux logs prove <strong>WHAT</strong> changed — not <strong>WHO</strong> triggered it.</span>
+        <span style="font-family:var(--font-mono); font-size:0.84rem; color:var(--orange);">Human · Agent · Unclear</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: Four Non-Negotiable Guarantees (Pure Typographic Manifesto) -->
+    <section class="slide s3" data-title="Objectives & Guarantees">
+      <div data-anim="1">
+        <span class="kicker is-green"><span class="kicker-line"></span>02 · Project Objectives</span>
+        <h2 class="display-lg" style="margin-top: 8px;">Four guarantees built into every byte.</h2>
+      </div>
+
+      <div class="manifesto-list">
+        <div class="manifesto-row" data-anim="1">
+          <span class="m-num c-green">01</span>
+          <span class="m-title">Zero Evidence Contamination</span>
+          <span class="m-desc">Strict <code style="font-family:var(--font-mono)">O_RDONLY</code> reads with pre- and post-analysis SHA-256 &amp; MD5 verification.</span>
+        </div>
+        <div class="manifesto-row" data-anim="2">
+          <span class="m-num c-orange">02</span>
+          <span class="m-title">Both Forensic Realities</span>
+          <span class="m-desc">Unmounted Ext4 disk images (Mode A) and zero-write live RAM-disk triage (Mode B).</span>
+        </div>
+        <div class="manifesto-row" data-anim="3">
+          <span class="m-num c-green">03</span>
+          <span class="m-title">Explainable 4-Signal Proof</span>
+          <span class="m-desc">Every verdict links directly to rule scores, source file path, line locator, and SHA-256.</span>
+        </div>
+        <div class="manifesto-row" data-anim="4">
+          <span class="m-num c-orange">04</span>
+          <span class="m-title">Honest Advisory Science</span>
+          <span class="m-desc">Contradictions or missing logs produce <strong>Unclear</strong> — never a crash and never a guess.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: Interactive Animated 5-Stage Pipeline -->
+    <section class="slide s4" data-title="System Architecture">
+      <div data-anim="1">
+        <span class="kicker is-orange"><span class="kicker-line"></span>03 · System Architecture</span>
+        <h2 class="display-lg" style="margin-top: 8px;">Five stages, left to right. <span style="font-size:0.55em; color:var(--muted); font-weight:500;">(Click any stage)</span></h2>
+      </div>
+
+      <div class="pipe-wrap" data-anim="2">
+        <div class="pipe-nodes">
+          <div class="pipe-track"><div class="pipe-pulse"></div></div>
+          <button type="button" class="pipe-btn is-active" data-pstage="0">
+            <span class="pipe-dot">01</span>
+            <span class="pipe-label">Dual Intake</span>
+            <span class="pipe-short">Mode A / Mode B</span>
+          </button>
+          <button type="button" class="pipe-btn" data-pstage="1">
+            <span class="pipe-dot">02</span>
+            <span class="pipe-label">Custody Seal</span>
+            <span class="pipe-short">SHA-256 &amp; MD5</span>
+          </button>
+          <button type="button" class="pipe-btn" data-pstage="2">
+            <span class="pipe-dot">03</span>
+            <span class="pipe-label">9 Parsers</span>
+            <span class="pipe-short">Fault-Isolated</span>
+          </button>
+          <button type="button" class="pipe-btn" data-pstage="3">
+            <span class="pipe-dot">04</span>
+            <span class="pipe-label">UTC SQLite</span>
+            <span class="pipe-short">ns + PID Tree</span>
+          </button>
+          <button type="button" class="pipe-btn" data-pstage="4">
+            <span class="pipe-dot">05</span>
+            <span class="pipe-label">4-Signal Engine</span>
+            <span class="pipe-short">Workbench &amp; PDF</span>
+          </button>
+        </div>
+
+        <div class="pipe-readout">
+          <div>
+            <h3 class="display-md" id="p-title">01 · Dual-Mode Read-Only Intake</h3>
+            <p class="sub-copy" style="margin-top:10px; max-width:none;" id="p-desc">Ingests unmounted raw disk images (.dd, .raw, .E01) directly in binary mode OR captures live /proc trees &amp; TCP sockets into /dev/shm without writing a byte to suspect disk.</p>
+          </div>
+          <div class="pipe-code" id="p-code">
+            Input : .dd / .raw / .E01 / /dev/shm bundle<br>
+            Flags : O_RDONLY | O_NOATIME<br>
+            Policy: Credential files skipped by default
+          </div>
+        </div>
+      </div>
+
+      <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--muted);" data-anim="3">
+        STREAMING GUARANTEE: Handles 1,000,000+ log lines in constant memory · Deterministic byte-identical outputs
+      </div>
+    </section>
+
+    <!-- SLIDE 05: Full-Bleed Dual-Color Split (Forest Green vs Burnt Orange) -->
+    <section class="slide s5" data-title="Mode A vs Mode B">
+      <div class="split-half split-orange">
+        <div data-anim="1">
+          <span class="kicker"><span class="kicker-line"></span>Post-Mortem · Unmounted</span>
+          <h2 class="display-lg">Mode A<br>Offline Disk Image</h2>
+          <ul class="split-list">
+            <li>Opens <strong>.dd, .raw, .img, .ext4, .E01</strong> with <code>O_RDONLY</code> — never mounted to the OS.</li>
+            <li>Parses Ext4 Superblock (<code>0xEF53</code>) and walks inodes directly in pure Python.</li>
+            <li>Recovers unlinked deleted files with exact nanosecond UTC deletion timestamps.</li>
+          </ul>
+        </div>
+        <div class="split-stat" data-anim="2">
+          KALI PROOF: kali_case_image.dd (83.8 MB) · 46 files hashed · Inodes 87 &amp; 88 recovered
+        </div>
+      </div>
+
+      <div class="split-half split-green">
+        <div data-anim="2">
+          <span class="kicker"><span class="kicker-line"></span>Incident Response · RAM Disk</span>
+          <h2 class="display-lg">Mode B<br>Live System Triage</h2>
+          <ul class="split-list">
+            <li>Runs on live Linux when shutting down would erase volatile AI agent processes.</li>
+            <li>Reads logs via <code>O_RDONLY | O_NOATIME</code>; scans live <code>/proc</code> &amp; TCP sockets.</li>
+            <li>Outputs strictly to <code>/dev/shm</code> or external USB — <strong>0 bytes</strong> written to suspect disk.</li>
+          </ul>
+        </div>
+        <div class="split-stat" data-anim="3">
+          KALI PROOF: CASE-KALI-LIVE · 200 procs · openclaw-gateway caught on 127.0.0.1:18789
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: Exploded Ext4 Disk 3D Art + Floating Crosshairs -->
+    <section class="slide s6" data-title="Deep Disk Forensics (Mode A)">
+      <div>
+        <span class="kicker is-orange" data-anim="1"><span class="kicker-line"></span>05 · Deep Disk Forensics</span>
+        <h2 class="display-lg" style="margin-top: 10px;" data-anim="2">Deleted doesn't mean <span class="c-orange">gone.</span></h2>
+        <p class="sub-copy" data-anim="2">Mode A inspects the raw Ext4 structure without mounting — lifting unlinked inodes straight off the disk image.</p>
+
+        <div class="kv-lines" data-anim="3">
+          <div class="kv-row"><span class="kv-k">Volume</span><span class="kv-v c-green">kali_forensic</span></div>
+          <div class="kv-row"><span class="kv-k">Ext4 Magic</span><span class="kv-v">0xEF53 (Confirmed)</span></div>
+          <div class="kv-row"><span class="kv-k">Geometry</span><span class="kv-v">1,024 B blocks · 20,480 inodes</span></div>
+          <div class="kv-row"><span class="kv-k">Recovered</span><span class="kv-v c-orange">Inode 87 &amp; Inode 88</span></div>
+          <div class="kv-row"><span class="kv-k">Deleted UTC</span><span class="kv-v">2026-12-17T20:49:17Z</span></div>
+        </div>
+      </div>
+
+      <div class="s6-art" data-anim="2">
+        <img src="/assets/art_03_ext4_exploded.jpg" alt="Exploded 3D hard disk platter with emerald Ext4 blocks, two lifted amber-orange deleted inode cubes, and hovering optical inspection lens">
+        <span class="float-tag is-green" style="top: 10%; right: 8%;">Zero-Mount Lens · O_RDONLY</span>
+        <span class="float-tag" style="top: 33%; right: 10%;">Inodes 87 &amp; 88 · Unlinked</span>
+        <span class="float-tag is-green" style="bottom: 24%; left: 6%;">Ext4 Superblock · 0xEF53</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: The 4-Signal Astrolabe 3D Sculpture -->
+    <section class="slide s7" data-title="4-Signal Attribution Engine">
+      <div class="s7-art" data-anim="1">
+        <img src="/assets/art_04_four_signals.jpg" alt="Photorealistic 3D precision astrolabe with four interlocking burnt-orange, forest-green, ceramic ivory, and bronze rings inside a glass dome">
+      </div>
+
+      <div>
+        <span class="kicker is-green" data-anim="1"><span class="kicker-line"></span>06 · Attribution Engine</span>
+        <h2 class="display-lg" style="margin-top: 10px;" data-anim="2">Four rings of <span class="c-green">independent</span> proof.</h2>
+
+        <div class="signal-rows" data-anim="3">
+          <div class="signal-item">
+            <strong class="display-md">Rule A · Tool-Call Match</strong>
+            <span class="signal-weight c-orange">STRONG +3.0</span>
+            <p class="signal-desc">Matches syscalls &amp; file writes within ±2,000 ms of a logged OpenClaw tool call.</p>
+          </div>
+          <div class="signal-item">
+            <strong class="display-md">Rule B · Process Ancestry</strong>
+            <span class="signal-weight c-green">STRONG +3.0 / MOD +1.5</span>
+            <p class="signal-desc">Walks PID → PPID up to <code style="font-family:var(--font-mono)">openclaw-gateway</code> (Agent) or <code style="font-family:var(--font-mono)">sshd</code> / login shell (Human).</p>
+          </div>
+          <div class="signal-item">
+            <strong class="display-md">Rule C · Execution Cadence</strong>
+            <span class="signal-weight c-orange">MOD +1.5 / WEAK +0.5</span>
+            <p class="signal-desc">Rapid bursts (4+ actions ≤500 ms) → Agent; thinking pauses (≥5.0 s) → Human.</p>
+          </div>
+          <div class="signal-item">
+            <strong class="display-md">Rule D · Interactive TTY</strong>
+            <span class="signal-weight c-green">MOD +1.5 / WEAK +0.5</span>
+            <p class="signal-desc">Interactive <code style="font-family:var(--font-mono)">pts/0</code> matched to shell history (≤5.0 s) vs headless <code style="font-family:var(--font-mono)">tty=?</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: LIVE INTERACTIVE 4-SIGNAL SIMULATOR -->
+    <section class="slide s8" data-title="Interactive Attribution Simulator">
+      <div data-anim="1">
+        <span class="kicker is-orange"><span class="kicker-line"></span>07 · Interactive Scoring Demo</span>
+        <h2 class="display-lg" style="margin-top: 8px;">Test the attribution math <span class="c-orange">live.</span></h2>
+      </div>
+
+      <div class="sim-grid" data-anim="2">
+        <div>
+          <div class="sim-presets">
+            <button type="button" class="pill-btn" data-preset="human">Preset: Kali Human cp</button>
+            <button type="button" class="pill-btn" data-preset="agent">Preset: OpenClaw Agent</button>
+            <button type="button" class="pill-btn" data-preset="conflict">Preset: Contradiction Conflict</button>
+          </div>
+
+          <div class="sim-switch-row">
+            <div><strong>Rule A · OpenClaw Tool-Call</strong><div style="font-size:0.82rem; color:var(--muted);">Weight: ±3.0 (STRONG)</div></div>
+            <div class="seg-group" data-rule="a">
+              <button type="button" class="seg on-none" data-val="none">Missing</button>
+              <button type="button" class="seg" data-val="agent">Agent +3.0</button>
+            </div>
+          </div>
+
+          <div class="sim-switch-row">
+            <div><strong>Rule B · Process Ancestry</strong><div style="font-size:0.82rem; color:var(--muted);">Weight: +3.0 (STRONG)</div></div>
+            <div class="seg-group" data-rule="b">
+              <button type="button" class="seg on-none" data-val="none">Missing</button>
+              <button type="button" class="seg" data-val="human">Human +3.0</button>
+              <button type="button" class="seg" data-val="agent">Agent +3.0</button>
+            </div>
+          </div>
+
+          <div class="sim-switch-row">
+            <div><strong>Rule C · Timing Cadence</strong><div style="font-size:0.82rem; color:var(--muted);">Weight: +1.5 (MODERATE)</div></div>
+            <div class="seg-group" data-rule="c">
+              <button type="button" class="seg on-none" data-val="none">Missing</button>
+              <button type="button" class="seg" data-val="human">Pause +1.5</button>
+              <button type="button" class="seg" data-val="agent">Burst +1.5</button>
+            </div>
+          </div>
+
+          <div class="sim-switch-row">
+            <div><strong>Rule D · Interactive TTY</strong><div style="font-size:0.82rem; color:var(--muted);">Weight: +1.5 (MODERATE)</div></div>
+            <div class="seg-group" data-rule="d">
+              <button type="button" class="seg" data-val="none">Missing</button>
+              <button type="button" class="seg on-human" data-val="human">pts/0 +1.5</button>
+              <button type="button" class="seg" data-val="agent">tty=? +0.5</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gauge-stage">
+          <span class="kicker is-green" id="sim-kicker">LIVE VERDICT</span>
+          <div class="verdict-giant c-green" id="sim-verdict">Human</div>
+          <div style="font-family:var(--font-mono); font-size:0.95rem; font-weight:600;" id="sim-conf">Confidence: Medium</div>
+          <div class="meter-track">
+            <div class="meter-human" id="meter-h" style="width: 100%;"></div>
+            <div class="meter-agent" id="meter-a" style="width: 0%;"></div>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.84rem; color:var(--muted);" id="sim-scores">
+            Human Score: 1.5 pts · Agent Score: 0.0 pts
+          </div>
+          <p class="sub-copy" style="margin-top:4px; font-size:0.96rem;" id="sim-explain">
+            Single MODERATE signal on interactive terminal pts/0 — exact verdict from our Kali cp proof drawer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: Real Kali Case Study Ribbon -->
+    <section class="slide s9" data-title="Kali Case Study Results">
+      <div data-anim="1">
+        <span class="kicker is-green"><span class="kicker-line"></span>08 · Verified Kali Linux Investigation (CASE-KALI-LIVE)</span>
+        <h2 class="display-lg" style="margin-top: 8px;"><span class="c-orange">4,277</span> UTC events separated cleanly.</h2>
+      </div>
+
+      <div data-anim="2">
+        <div class="ribbon-bar" aria-label="Proportional breakdown of 4,277 Kali Linux events">
+          <div class="ribbon-seg" style="width: 81.5%; background: var(--orange);">3,484 AGENT (81.5%)</div>
+          <div class="ribbon-seg" style="width: 14.5%; background: var(--green);">622 HUMAN</div>
+          <div class="ribbon-seg" style="width: 4%; background: #78716c; padding-left:6px; font-size:0.7rem;">35</div>
+        </div>
+        <div style="margin-top: 8px; font-family:var(--font-mono); font-size:0.8rem; color:var(--muted);">
+          48 SHA-256 verified artifacts · 9 isolated parsers · 35 Unclear (honest advisory restraint)
+        </div>
+      </div>
+
+      <div class="proof-split" data-anim="3">
+        <div class="proof-col is-green">
+          <span class="kicker is-green">Human Proof Drawer · Medium</span>
+          <h3 class="display-md" style="margin-top: 8px;">Interactive copy of q2.txt</h3>
+          <p class="mono-line">cp (pid=401153, ppid=383582, tty=pts/0)<br>2026-12-17T20:46:10.980Z · audit.log<br>SHA-256: e7c9a30e91021c1a…</p>
+          <p style="margin-top: 10px; color:var(--muted); font-size:0.94rem;">Rule D fired <strong>HUMAN (moderate)</strong> on interactive terminal <code>pts/0</code>.</p>
+        </div>
+
+        <div class="proof-col is-orange">
+          <span class="kicker is-orange">AI Agent Proof Drawer · High</span>
+          <h3 class="display-md" style="margin-top: 8px;">Autonomous OpenClaw Gateway</h3>
+          <p class="mono-line">openclaw-gateway (pid=359056, ppid=1095, tty=?)<br>Listening loopback 127.0.0.1:18789 &amp; ::1:18789<br>Model: google/gemini-flash-lite-latest</p>
+          <p style="margin-top: 10px; color:var(--muted); font-size:0.94rem;">Rule A (tool-call match) + Rule B (process ancestry) corroborated <strong>AGENT (High)</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: LIVE INTERACTIVE 1-BYTE TAMPER VAULT -->
+    <section class="slide s10" data-title="Custody & Anti-Forensics">
+      <div>
+        <span class="kicker is-green" data-anim="1"><span class="kicker-line"></span>09 · Chain of Custody &amp; Signal 4</span>
+        <h2 class="display-lg" style="margin-top: 10px;" data-anim="2">Flip <span class="c-orange">1 byte.</span> Catch it instantly.</h2>
+        <p class="sub-copy" data-anim="2">Original evidence is never modified. Click below to simulate a 1-byte tamper on an isolated temporary copy right now.</p>
+
+        <div class="hash-live" id="vault-hash" data-anim="3">
+          STATUS: VERIFY OK (Exit Code 0 · 46/46 files matched · 0 bytes modified)<br>
+          SHA-256: 6538fb19036a6599b11edb0d6b2edcd1fb41f92ac5d899c36294499f14166e22
+        </div>
+
+        <button type="button" class="action-btn" id="tamper-btn" data-anim="3">Simulate 1-Byte Tamper Test</button>
+
+        <div class="signal4-note" data-anim="4">
+          <strong class="c-orange">Signal 4 [HIGH · anti_forensics]:</strong> Flagged shell history clearing attempt (<code style="font-family:var(--font-mono)">truncate -s 0 ~/sandbox/out/fake_hist_test &amp;&amp; history -c</code>) inside <code style="font-family:var(--font-mono)">.zsh_history</code>.
+        </div>
+      </div>
+
+      <div class="s10-art" id="vault-art" data-anim="2">
+        <img src="/assets/art_05_custody_vault.jpg" alt="3D crystal glass vault cube holding a faceted emerald core sealed in burnt-orange metallic bands with a tiny spark outside">
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Scientific Evaluation Methodology -->
+    <section class="slide s11" data-title="Scientific Evaluation">
+      <div>
+        <span class="kicker is-green" data-anim="1"><span class="kicker-line"></span>10 · Scientific Evaluation</span>
+        <h2 class="display-lg" style="margin-top: 10px;" data-anim="2">Measured honestly. <span class="c-green">Never invented.</span></h2>
+        <p class="sub-copy" data-anim="2">
+          <code style="font-family:var(--font-mono)">agenttrace evaluate</code> benchmarks predicted timeline labels against time-windowed ground truth (<code style="font-family:var(--font-mono)">truth.jsonl</code>) across isolated <em>tune</em> and <em>test</em> splits.
+        </p>
+        <div class="kv-lines" data-anim="3">
+          <div class="kv-row"><span class="kv-k">Metrics</span><span class="kv-v">Precision · Recall · Macro-F1 · Coverage</span></div>
+          <div class="kv-row"><span class="kv-k">Uncertainty</span><span class="kv-v c-green">95% Bootstrap Confidence Intervals</span></div>
+          <div class="kv-row"><span class="kv-k">Ablation</span><span class="kv-v c-orange">4-Signal Engine vs Timing-Only Baseline</span></div>
+        </div>
+      </div>
+
+      <div data-anim="3">
+        <span class="kicker is-orange">2×3 Confusion Matrix Structure</span>
+        <table class="matrix-table">
+          <thead>
+            <tr><th>Actual \ Predicted</th><th class="c-green">Human</th><th class="c-orange">Agent</th><th>Unclear</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong class="c-green">Human Step</strong></td><td>True Human</td><td>False Agent</td><td>Abstained</td></tr>
+            <tr><td><strong class="c-orange">Agent Step</strong></td><td>False Human</td><td>True Agent</td><td>Abstained</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 22px; font-size:0.94rem; color:var(--muted); border-left:3px solid var(--green); padding-left:14px;">
+          <strong>Advisory Ethics:</strong> Labels are transparent investigative evidence statements — never proof of legal intent. AgentTrace never claims unmeasured accuracy numbers.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Standalone Delivery & Live Launch -->
+    <section class="slide s12" data-title="Delivery & Live Demo">
+      <div>
+        <span class="kicker is-orange" data-anim="1"><span class="kicker-line"></span>11 · Ready to Install &amp; Examine</span>
+        <h2 class="display-xl" style="margin-top: 12px;" data-anim="2">Install in <span class="c-green">one click.</span></h2>
+        <p class="sub-copy" data-anim="2">
+          Packaged as a standalone Windows 64-bit Installer (<strong>23.68 MB</strong>) and Portable USB Binary (<strong>22.09 MB</strong>) — zero Python setup, offline at <code style="font-family:var(--font-mono)">127.0.0.1:8765</code>.
+        </p>
+
+        <div class="closing-links" data-anim="3">
+          <a href="https://agenttrace.aegis-cti.workers.dev" target="_blank" rel="noopener noreferrer">
+            <span>Live Product &amp; Download Site</span>
+            <span>agenttrace.aegis-cti.workers.dev →</span>
+          </a>
+          <a href="https://agenttrace.aegis-cti.workers.dev/download/AgentTrace-Setup-v0.1.0-win64.exe">
+            <span>Windows Setup Installer (.exe · 23.68 MB)</span>
+            <span>Download Direct →</span>
+          </a>
+          <div style="color:var(--muted); padding-top:6px;">
+            Quality Gate: ruff clean · mypy --strict (53 files) · 42/42 pytest passing
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;" data-anim="2">
+        <img class="art-figure" style="max-height: 62vh;" src="/assets/art_01_hero_prism.jpg" alt="AgentTrace 3D Forest Green and Burnt Orange sculpture">
+        <div style="margin-top: 16px; font-family:var(--font-display); font-size:1.45rem; font-weight:700;">
+          Thank You — <span class="c-orange">Questions?</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="dock" aria-label="Presentation navigation controls">
+    <div class="dock-progress" id="dock-progress" style="width: 8.33%;"></div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <strong style="color:var(--ink);">AgentTrace</strong>
+      <span id="dock-title">Cover</span>
+    </div>
+    <div class="dock-controls">
+      <button type="button" class="dock-btn" id="prev-btn" aria-label="Previous slide">← Prev</button>
+      <span id="dock-count" style="min-width:54px; text-align:center;">01 / 12</span>
+      <button type="button" class="dock-btn" id="next-btn" aria-label="Next slide">Next →</button>
+      <button type="button" class="dock-btn" id="fs-btn" aria-label="Toggle fullscreen">Fullscreen (F)</button>
+      <a class="dock-btn" href="/" style="text-decoration:none;">Website</a>
+    </div>
+  </nav>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const progress = document.getElementById("dock-progress");
+      const titleEl = document.getElementById("dock-title");
+      const countEl = document.getElementById("dock-count");
+      let current = 0;
+
+      function goTo(idx) {
+        const next = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => {
+          s.classList.toggle("is-active", i === next);
+          s.classList.toggle("is-prev", i < next);
+        });
+        current = next;
+        const pct = ((current + 1) / slides.length) * 100;
+        if (progress) progress.style.width = pct + "%";
+        if (titleEl) titleEl.textContent = slides[current].getAttribute("data-title") || "";
+        if (countEl) countEl.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      }
+
+      document.getElementById("prev-btn")?.addEventListener("click", () => goTo(current - 1));
+      document.getElementById("next-btn")?.addEventListener("click", () => goTo(current + 1));
+      document.getElementById("fs-btn")?.addEventListener("click", () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTo(current - 1); }
+        else if (e.key.toLowerCase() === "f") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+          else document.exitFullscreen?.();
+        }
+      });
+
+      // Subtle cursor depth parallax on Slide 1 3D art (disabled under reduced motion)
+      const heroArt = document.getElementById("hero-parallax-art");
+      if (heroArt && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.addEventListener("pointermove", (e) => {
+          if (current !== 0) return;
+          const x = (e.clientX / window.innerWidth - 0.5) * -14;
+          const y = (e.clientY / window.innerHeight - 0.5) * -10;
+          heroArt.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.03)`;
+        });
+      }
+
+      // Slide 4: Interactive 5-Stage Pipeline
+      const pipeData = [
+        {
+          t: "01 · Dual-Mode Read-Only Intake",
+          d: "Ingests unmounted raw disk images (.dd, .raw, .E01) directly in binary mode OR captures live /proc trees & TCP sockets into /dev/shm without writing a byte to suspect disk.",
+          c: "Input : .dd / .raw / .E01 / /dev/shm bundle\nFlags : O_RDONLY | O_NOATIME\nPolicy: Credential files skipped by default"
+        },
+        {
+          t: "02 · Cryptographic Chain of Custody",
+          d: "Computes SHA-256 and MD5 hashes against MANIFEST.sha256 before any parser runs and re-verifies post-analysis. Any single-byte mutation aborts with Exit Code 2.",
+          c: "Pre-Check : MANIFEST.sha256 verified\nPost-Check: 0 bytes modified confirmed\nExit Code : 0 (OK) | 2 (Integrity Fail)"
+        },
+        {
+          t: "03 · Nine Fault-Isolated Streaming Parsers",
+          d: "Streams auditd, .zsh_history, .bash_history, auth.log, wtmp, journald, OpenClaw JSONL, Ext4 deleted inodes, and volatile /proc line-by-line without crashing on missing logs.",
+          c: "Parsers : 9 isolated units\nMemory  : Constant streaming footprint\nFallback: Missing log -> Degraded + Unclear"
+        },
+        {
+          t: "04 · Unified Nanosecond UTC Timeline",
+          d: "Stores every normalized event in embedded SQLite (case.db) using integer UTC nanoseconds + ISO-8601 strings while reconstructing PID -> PPID process ancestry trees.",
+          c: "Store : SQLite case.db + events.jsonl\nTime  : Integer UTC nanoseconds\nLinks : source_file + locator + SHA-256"
+        },
+        {
+          t: "05 · 4-Signal Engine & Offline Deliverables",
+          d: "Combines Rules A–D with calibrated weights plus Signal 4 anti-forensic alerts to generate deterministic HTML/JSON/CSV reports and power the local 127.0.0.1 workbench.",
+          c: "Weights: STRONG=3.0 · MOD=1.5 · WEAK=0.5\nUI     : Loopback-only 127.0.0.1:8765\nOutput : Byte-identical JSON & CSV"
+        }
+      ];
+      const pipeBtns = document.querySelectorAll(".pipe-btn");
+      const pTitle = document.getElementById("p-title");
+      const pDesc = document.getElementById("p-desc");
+      const pCode = document.getElementById("p-code");
+      pipeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-pstage"));
+          const item = pipeData[idx];
+          if (!item) return;
+          pipeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          if (pTitle) pTitle.textContent = item.t;
+          if (pDesc) pDesc.textContent = item.d;
+          if (pCode) {
+            pCode.textContent = item.c;
+            pCode.style.whiteSpace = "pre-line";
+          }
+        });
+      });
+
+      // Slide 8: Live Interactive 4-Signal Attribution Simulator
+      const simState = { a: "none", b: "none", c: "none", d: "human" };
+      const simVerdict = document.getElementById("sim-verdict");
+      const simConf = document.getElementById("sim-conf");
+      const simScores = document.getElementById("sim-scores");
+      const simExplain = document.getElementById("sim-explain");
+      const meterH = document.getElementById("meter-h");
+      const meterA = document.getElementById("meter-a");
+
+      function recomputeSim() {
+        let h = 0, a = 0, hCount = 0, aCount = 0, hStrong = false, aStrong = false;
+        if (simState.a === "agent") { a += 3.0; aCount++; aStrong = true; }
+        if (simState.b === "human") { h += 3.0; hCount++; hStrong = true; }
+        if (simState.b === "agent") { a += 3.0; aCount++; aStrong = true; }
+        if (simState.c === "human") { h += 1.5; hCount++; }
+        if (simState.c === "agent") { a += 1.5; aCount++; }
+        if (simState.d === "human") { h += 1.5; hCount++; }
+        if (simState.d === "agent") { a += 0.5; aCount++; }
+
+        const total = h + a;
+        if (meterH && meterA) {
+          meterH.style.width = total > 0 ? (h / total * 100) + "%" : "50%";
+          meterA.style.width = total > 0 ? (a / total * 100) + "%" : "50%";
+        }
+        if (simScores) simScores.textContent = `Human Score: ${h.toFixed(1)} pts · Agent Score: ${a.toFixed(1)} pts`;
+
+        let label = "Unclear", conf = "Low", cls = "", explain = "No rules fired — AgentTrace refuses to guess.";
+        if (total === 0) {
+          cls = "";
+        } else if (h > 0 && a > 0 && Math.max(h, a) / Math.min(h, a) < 1.5) {
+          label = "Unclear"; conf = "Low (Conflict)";
+          explain = "Strong contradictory evidence (ratio < 1.5×) — conflict guardrail blocks guessing.";
+        } else if (h >= a) {
+          label = "Human"; cls = "c-green";
+          if (h >= 3.0 && (hStrong || hCount >= 2)) { conf = "High"; explain = "Corroborated strong/multi-signal human evidence."; }
+          else if (h >= 1.5) { conf = "Medium"; explain = "Moderate human terminal/timing evidence without contradiction."; }
+          else { conf = "Low"; explain = "Weak human signal only."; }
+        } else {
+          label = "Agent"; cls = "c-orange";
+          if (a >= 3.0 && (aStrong || aCount >= 2)) { conf = "High"; explain = "Corroborated strong OpenClaw tool-call / gateway ancestry evidence."; }
+          else if (a >= 1.5) { conf = "Medium"; explain = "Moderate automated burst signal without contradiction."; }
+          else { conf = "Low"; explain = "Weak headless indicator only."; }
+        }
+        if (simVerdict) { simVerdict.textContent = label; simVerdict.className = "verdict-giant " + cls; }
+        if (simConf) simConf.textContent = "Confidence: " + conf;
+        if (simExplain) simExplain.textContent = explain;
+      }
+
+      function syncSimButtons() {
+        document.querySelectorAll(".seg-group").forEach((grp) => {
+          const rule = grp.getAttribute("data-rule");
+          const val = simState[rule];
+          grp.querySelectorAll(".seg").forEach((btn) => {
+            const bv = btn.getAttribute("data-val");
+            btn.classList.remove("on-human", "on-agent", "on-none");
+            if (bv === val) {
+              btn.classList.add(val === "human" ? "on-human" : val === "agent" ? "on-agent" : "on-none");
+            }
+          });
+        });
+        recomputeSim();
+      }
+
+      document.querySelectorAll(".seg-group .seg").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const grp = btn.closest(".seg-group");
+          const rule = grp?.getAttribute("data-rule");
+          const val = btn.getAttribute("data-val");
+          if (rule && val) { simState[rule] = val; syncSimButtons(); }
+        });
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = btn.getAttribute("data-preset");
+          if (p === "human") Object.assign(simState, { a: "none", b: "none", c: "none", d: "human" });
+          else if (p === "agent") Object.assign(simState, { a: "agent", b: "agent", c: "agent", d: "agent" });
+          else if (p === "conflict") Object.assign(simState, { a: "agent", b: "human", c: "none", d: "none" });
+          syncSimButtons();
+        });
+      });
+      syncSimButtons();
+
+      // Slide 10: Live 1-Byte Tamper Simulation
+      const tamperBtn = document.getElementById("tamper-btn");
+      const vaultHash = document.getElementById("vault-hash");
+      const vaultArt = document.getElementById("vault-art");
+      let tampered = false;
+      tamperBtn?.addEventListener("click", () => {
+        tampered = !tampered;
+        if (vaultArt) vaultArt.classList.toggle("is-tampered", tampered);
+        if (vaultHash) {
+          vaultHash.classList.toggle("is-tampered", tampered);
+          vaultHash.style.whiteSpace = "pre-line";
+          vaultHash.textContent = tampered
+            ? "STATUS: INTEGRITY FAILURE (Exit Code 2 · 1 byte flipped on isolated copy!)\nEXPECTED: 6538fb19036a6599b11edb0d6b2edcd1fb41f92ac5d899c36294499f14166e22\nCOMPUTED: 9a01c4ef8291d7b044f2a6c11e93bc07d08f4122a99c5e7130041299a8bb10f4"
+            : "STATUS: VERIFY OK (Exit Code 0 · 46/46 files matched · 0 bytes modified)\nSHA-256: 6538fb19036a6599b11edb0d6b2edcd1fb41f92ac5d899c36294499f14166e22";
+        }
+        if (tamperBtn) {
+          tamperBtn.textContent = tampered ? "Restore Verified Seal" : "Simulate 1-Byte Tamper Test";
+          tamperBtn.classList.toggle("is-reset", tampered);
+        }
+      });
+
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
