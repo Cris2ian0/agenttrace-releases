@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentTrace — Dual-Mode Linux Forensic Attribution Workbench</title>
+  <meta name="description" content="Download AgentTrace for Windows (.exe). Read-only Linux digital forensics tool that attributes file changes and shell actions to Human, AI Agent (OpenClaw), or Unclear with cryptographic SHA-256 integrity.">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap-wide header-inner">
+      <a class="brand" href="#top" aria-label="AgentTrace home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#c2410c"/>
+          <path d="M18 7L29 18L18 29L7 18L18 7Z" stroke="#fff7ed" stroke-width="2.2"/>
+          <circle cx="18" cy="18" r="3.4" fill="#fff7ed"/>
+          <path d="M10.5 18H25.5" stroke="#fff7ed" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>AgentTrace</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#dual-mode">Mode A &amp; B</a>
+        <a href="#attribution-lab">4-Signal Engine</a>
+        <a href="#case-evidence">Case Proof</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/Cris2ian0/agenttrace-releases/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 Release</a>
+        <a class="btn btn-primary btn-sm" href="/download/AgentTrace-Setup-v0.1.0-win64.exe">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+          </svg>
+          Download .exe
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Asymmetric Hero + Interactive 3D Forensic Core -->
+    <section id="top" class="hero">
+      <div class="wrap-wide hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Dual-Mode Linux Digital Forensics · v0.1.0
+          </span>
+          <h1 class="hero-title">
+            Prove whether a <span class="accent-word">human or an AI agent</span> acted.
+          </h1>
+          <p class="lede">
+            Local AI agents execute shell commands and delete files under the human user's own Linux UID. AgentTrace reads unmounted Ext4 disk images and live RAM-disk triage bundles strictly read-only, builds a nanosecond UTC timeline, and attributes every action with verifiable proof.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/download/AgentTrace-Setup-v0.1.0-win64.exe">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+              </svg>
+              Download Windows Installer (.exe · 23.7 MB)
+            </a>
+            <a class="btn btn-secondary" href="/download/AgentTrace-Portable-v0.1.0-win64.exe">
+              Portable .exe (No Install · 22.1 MB)
+            </a>
+          </div>
+
+          <div class="hero-checksum">
+            <span>Installer SHA-256:</span>
+            <code id="hero-sha">eaeda5cdeefe6ed6d2ba847a6c021857382fe21bf957921c9b303a1129d14cc3</code>
+            <button type="button" class="hud-btn" data-copy-target="hero-sha" aria-label="Copy installer SHA-256 hash">Copy</button>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="Interactive 3D Forensic Evidence Correlation Core">
+          <div class="stage-canvas-wrap">
+            <canvas id="forensic-3d-canvas" aria-label="Interactive 3D model of AgentTrace Ext4 platters, 4-signal orbital rules, and SHA-256 custody core"></canvas>
+            <!-- Crisp static architectural SVG fallback while 3D initializes or if WebGL unavailable -->
+            <div id="stage-fallback" class="stage-fallback" aria-hidden="true">
+              <svg viewBox="0 0 400 320" width="320" height="256" fill="none">
+                <ellipse cx="200" cy="226" rx="126" ry="34" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+                <ellipse cx="200" cy="190" rx="110" ry="30" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+                <ellipse cx="200" cy="154" rx="94" ry="26" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+                <polygon points="200,54 252,112 200,154 148,112" fill="#c2410c" opacity="0.92"/>
+                <polygon points="200,54 252,112 200,118" fill="#ea580c"/>
+                <ellipse cx="200" cy="128" rx="148" ry="44" stroke="#9a3412" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="348" cy="128" r="6" fill="#c2410c"/>
+                <circle cx="52" cy="128" r="5" fill="#18181b"/>
+              </svg>
+            </div>
+          </div>
+          <div class="stage-hud">
+            <div class="stage-hud-meta">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="stage-status">3D Forensic Core · Drag to inspect</span>
+            </div>
+            <div class="stage-hud-controls">
+              <button type="button" id="toggle-3d-btn" class="hud-btn" aria-pressed="false">Pause 3D</button>
+              <button type="button" id="reset-3d-btn" class="hud-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Full-Bleed Real Case Ledger -->
+    <section class="ledger-band" aria-label="Verified Kali Linux examination metrics">
+      <div class="wrap-wide ledger-grid">
+        <div class="ledger-item">
+          <div class="ledger-value">4,277</div>
+          <div class="ledger-label">UTC events correlated in Kali Mode B live case (622 Human, 3,484 Agent, 35 Unclear)</div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-value">0 Bytes</div>
+          <div class="ledger-label">Original evidence altered — SHA-256 verified before and after every examination</div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-value">9 Parsers</div>
+          <div class="ledger-label">Fault-isolated streaming parsers; missing logs degrade cleanly to Unclear</div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-value">0xEF53</div>
+          <div class="ledger-label">Direct unmounted Ext4 superblock parsing and deleted inode recovery (Inodes 87 &amp; 88)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 5-Stage System Architecture -->
+    <section id="architecture" class="section-arch">
+      <div class="wrap-mid">
+        <div class="section-head">
+          <span class="eyebrow">System Architecture</span>
+          <h2>Five isolated stages, one deterministic pipeline.</h2>
+          <p class="lede">
+            Evidence flows strictly left-to-right in read-only mode. Select any stage below to inspect the exact files, parsers, and integrity checks executed on disk images or live triage bundles.
+          </p>
+        </div>
+
+        <div class="arch-panel">
+          <!-- Crisp Inline Vector Architecture Flow Diagram -->
+          <svg viewBox="0 0 1000 130" width="100%" height="auto" role="img" aria-label="Five-stage AgentTrace architecture flow diagram from Dual-Mode Intake to Attribution Workbench">
+            <defs>
+              <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+              </marker>
+            </defs>
+            <g font-family="Plus Jakarta Sans, sans-serif">
+              <rect x="10" y="22" width="166" height="86" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+              <text x="26" y="48" font-size="11" font-family="JetBrains Mono, monospace" fill="#c2410c" font-weight="600">01 INTAKE</text>
+              <text x="26" y="70" font-size="14" font-weight="700" fill="#18181b">Mode A / Mode B</text>
+              <text x="26" y="90" font-size="11" fill="#52525b">O_RDONLY · Zero Mount</text>
+              <line x1="176" y1="65" x2="210" y2="65" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+              <rect x="216" y="22" width="166" height="86" rx="10" fill="#ffffff" stroke="#e5ddd2" stroke-width="1.8"/>
+              <text x="232" y="48" font-size="11" font-family="JetBrains Mono, monospace" fill="#c2410c" font-weight="600">02 CUSTODY</text>
+              <text x="232" y="70" font-size="14" font-weight="700" fill="#18181b">SHA-256 &amp; MD5</text>
+              <text x="232" y="90" font-size="11" fill="#52525b">Pre/Post MANIFEST</text>
+              <line x1="382" y1="65" x2="416" y2="65" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+              <rect x="422" y="22" width="166" height="86" rx="10" fill="#ffffff" stroke="#e5ddd2" stroke-width="1.8"/>
+              <text x="438" y="48" font-size="11" font-family="JetBrains Mono, monospace" fill="#c2410c" font-weight="600">03 PARSERS</text>
+              <text x="438" y="70" font-size="14" font-weight="700" fill="#18181b">9 Streaming Units</text>
+              <text x="438" y="90" font-size="11" fill="#52525b">Fault-Isolated Logs</text>
+              <line x1="588" y1="65" x2="622" y2="65" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+              <rect x="628" y="22" width="166" height="86" rx="10" fill="#ffffff" stroke="#e5ddd2" stroke-width="1.8"/>
+              <text x="644" y="48" font-size="11" font-family="JetBrains Mono, monospace" fill="#c2410c" font-weight="600">04 TIMELINE</text>
+              <text x="644" y="70" font-size="14" font-weight="700" fill="#18181b">UTC SQLite Store</text>
+              <text x="644" y="90" font-size="11" fill="#52525b">Integer ns + PID Tree</text>
+              <line x1="794" y1="65" x2="828" y2="65" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+
+              <rect x="834" y="22" width="156" height="86" rx="10" fill="#1c1917" stroke="#c2410c" stroke-width="1.8"/>
+              <text x="850" y="48" font-size="11" font-family="JetBrains Mono, monospace" fill="#fb923c" font-weight="600">05 ENGINE</text>
+              <text x="850" y="70" font-size="14" font-weight="700" fill="#faf7f2">4-Signal Verdict</text>
+              <text x="850" y="90" font-size="11" fill="#d6d3d1">Workbench + Reports</text>
+            </g>
+          </svg>
+
+          <div class="arch-stage-strip" role="tablist" aria-label="Architecture pipeline stages">
+            <button type="button" class="arch-btn" role="tab" aria-selected="true" data-stage="0">
+              <span class="arch-num">01</span>
+              <span class="arch-name">Dual-Mode Intake</span>
+            </button>
+            <button type="button" class="arch-btn" role="tab" aria-selected="false" data-stage="1">
+              <span class="arch-num">02</span>
+              <span class="arch-name">Chain of Custody</span>
+            </button>
+            <button type="button" class="arch-btn" role="tab" aria-selected="false" data-stage="2">
+              <span class="arch-num">03</span>
+              <span class="arch-name">9 Isolated Parsers</span>
+            </button>
+            <button type="button" class="arch-btn" role="tab" aria-selected="false" data-stage="3">
+              <span class="arch-num">04</span>
+              <span class="arch-name">UTC Normalization</span>
+            </button>
+            <button type="button" class="arch-btn" role="tab" aria-selected="false" data-stage="4">
+              <span class="arch-num">05</span>
+              <span class="arch-name">4-Signal Attribution</span>
+            </button>
+          </div>
+
+          <div class="arch-detail-box" id="arch-detail" aria-live="polite">
+            <div>
+              <h3 id="arch-detail-title">01 · Dual-Mode Evidence Intake Adapters</h3>
+              <p id="arch-detail-desc">Accepts unmounted raw disk images (.dd, .raw, .img, .ext4, .E01), forensic archives (.tar.gz, .zip), and live RAM-disk triage bundles without ever writing to original suspect storage.</p>
+            </div>
+            <ul class="arch-artifact-list" id="arch-detail-list">
+              <li>Mode A: Direct Ext4 Superblock reader (magic 0xEF53)</li>
+              <li>Mode B: /proc process trees + TCP sockets + O_NOATIME</li>
+              <li>Secret skip policy: auth-profiles.json excluded by default</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Mode A vs Mode B Interactive Switcher + Table -->
+    <section id="dual-mode" class="section-modes">
+      <div class="wrap-mid">
+        <div class="mode-header-row">
+          <div class="section-head">
+            <span class="eyebrow">Dual-Mode Acquisition</span>
+            <h2>Offline disk images and live RAM triage, unified.</h2>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Acquisition mode selector">
+            <button type="button" class="mode-tab" role="tab" aria-selected="true" data-mode="mode-a">Mode A · Offline Disk Image</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="mode-b">Mode B · Live RAM Triage</button>
+          </div>
+        </div>
+
+        <div class="mode-showcase">
+          <div class="mode-card" id="mode-card">
+            <h3 id="mode-title">Mode A — Unmounted Ext4 Disk Image Analysis</h3>
+            <p id="mode-summary">Designed for post-mortem workstation analysis after imaging a suspect drive via dd, Guymager, or FTK Imager. AgentTrace parses the Ext4 filesystem directly in read-only binary mode without mounting it to Windows or Linux.</p>
+            <ul class="mode-bullets" id="mode-bullets">
+              <li>Dual cryptographic digest (SHA-256 &amp; MD5) computed prior to reading a single log record.</li>
+              <li>Reads Ext4 Superblock (magic 0xEF53), walks inodes, and extracts auditd, zsh/bash history, auth.log, wtmp, and OpenClaw JSONL telemetry.</li>
+              <li>Recovers unlinked deleted inodes with exact UTC deletion timestamps (verified on Inodes 87 &amp; 88 in kali_case_image.dd).</li>
+            </ul>
+          </div>
+
+          <div class="mode-terminal">
+            <div>
+              <span class="term-label" id="mode-term-label">Verified Kali Case Output · Mode A (kali_case_image.dd)</span>
+              <pre id="mode-term-code">$ AgentTrace.exe --image D:\agenttrace_final\kali_case_image.dd --user kali
+[Mode A] Verifying hash and reading unmounted disk image
+  Size      : 83,886,080 bytes
+  SHA-256   : 6538fb19036a6599b11edb0d6b2edcd1fb41f92ac5d899c36294499f14166e22
+  MD5       : c7647d39a1446dcde9ff6ffdb79f4ae5
+  Ext4 Vol  : kali_forensic (magic 0xEF53, 1024 B blocks, 20,480 inodes)
+  Deleted   : Inode 87 &amp; Inode 88 @ 2026-12-17T20:49:17.000000000Z
+  Integrity : PRE &amp; POST VERIFY OK (46 files matched, 0 bytes modified)</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Forensic Dimension</th>
+                <th>Mode A — Offline Disk Image</th>
+                <th>Mode B — Live System Triage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>When to use</strong></td>
+                <td>Post-mortem analysis of an acquired drive or VM partition</td>
+                <td>Suspect Linux host is running and shutdown would wipe RAM</td>
+              </tr>
+              <tr>
+                <td><strong>Read mechanism</strong></td>
+                <td><code>O_RDONLY</code> binary Ext4 parser — zero OS mounting</td>
+                <td><code>O_RDONLY | O_NOATIME</code> log reads + live <code>/proc</code> scan</td>
+              </tr>
+              <tr>
+                <td><strong>Unique artifacts</strong></td>
+                <td>Unlinked deleted Ext4 inodes, superblock UUID &amp; deletion times</td>
+                <td>Volatile AI agent PIDs (<code>openclaw-gateway</code>) &amp; active TCP sockets</td>
+              </tr>
+              <tr>
+                <td><strong>Write isolation</strong></td>
+                <td>Outputs written to isolated examiner case folder on workstation</td>
+                <td>Written strictly to RAM disk (<code>/dev/shm</code>) or external USB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive 4-Signal Forensic Attribution Lab -->
+    <section id="attribution-lab" class="section-lab">
+      <div class="wrap-mid">
+        <div class="section-head">
+          <span class="eyebrow">Explainable Attribution Engine</span>
+          <h2>Four independent rules, zero black-box guessing.</h2>
+          <p class="lede">
+            Inspect three authentic records captured during our controlled Kali Linux investigation. Every verdict records its rule weights (STRONG = 3.0, MODERATE = 1.5, WEAK = 0.5), source SHA-256, and conflict guardrails.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="case-picker" role="group" aria-label="Select a verified Kali forensic event to inspect">
+            <button type="button" class="case-option" aria-pressed="true" data-case="human">
+              <span class="badge badge-human">Human · Medium</span>
+              <span class="case-option-title">Interactive file copy via SSH terminal</span>
+              <span class="case-option-sub">cp (pid=401153) · pts/0 · human_backup_q2.txt</span>
+            </button>
+
+            <button type="button" class="case-option" aria-pressed="false" data-case="agent">
+              <span class="badge badge-agent">Agent · High</span>
+              <span class="case-option-title">Headless OpenClaw autonomous tool call</span>
+              <span class="case-option-sub">openclaw-gateway (pid=359056) · tty=? · 127.0.0.1:18789</span>
+            </button>
+
+            <button type="button" class="case-option" aria-pressed="false" data-case="antiforensics">
+              <span class="badge badge-alert">Signal 4 · HIGH Alert</span>
+              <span class="case-option-title">Anti-forensic shell history clearing</span>
+              <span class="case-option-sub">.zsh_history · truncate -s 0 &amp;&amp; history -c</span>
+            </button>
+          </div>
+
+          <div class="inspector-pane" aria-live="polite">
+            <div class="inspector-top">
+              <div>
+                <h3 id="insp-summary">file openat (CREATE) /home/kali/sandbox/out/human_backup_q2.txt</h3>
+              </div>
+              <span id="insp-badge" class="badge badge-human">Human · Medium</span>
+            </div>
+
+            <div class="inspector-meta">
+              <div class="meta-cell">
+                <span class="meta-k">UTC Timestamp</span>
+                <span class="meta-v" id="insp-ts">2026-12-17T20:46:10.980000000Z</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-k">Process &amp; Terminal</span>
+                <span class="meta-v" id="insp-proc">pid=401153 ppid=383582 uid=1000 tty=pts/0</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-k">Evidence Source Locator</span>
+                <span class="meta-v" id="insp-source">files/var/log/audit/audit.log:1797540370.980:100593</span>
+              </div>
+              <div class="meta-cell">
+                <span class="meta-k">Source File SHA-256</span>
+                <span class="meta-v" id="insp-sha">e7c9a30e91021c1abf5bfbba90641e0837aaa7e2d962826a042a04eba3a99d41</span>
+              </div>
+            </div>
+
+            <div class="rules-stack" id="insp-rules">
+              <div class="rule-row">
+                <div class="rule-row-head">
+                  <span>rule_a_toolcall_match</span>
+                  <span class="rule-verdict">MISSING · 0.0</span>
+                </div>
+                <p class="rule-reason">No OpenClaw log coverage exists for this timestamp.</p>
+              </div>
+              <div class="rule-row">
+                <div class="rule-row-head">
+                  <span>rule_b_ancestry</span>
+                  <span class="rule-verdict">MISSING · 0.0</span>
+                </div>
+                <p class="rule-reason">Process ancestry incomplete (stopped at pid=383582; chain: cp(pid=401153)).</p>
+              </div>
+              <div class="rule-row">
+                <div class="rule-row-head">
+                  <span>rule_c_timing</span>
+                  <span class="rule-verdict">MISSING · 0.0</span>
+                </div>
+                <p class="rule-reason">Inter-event timing is neither a rapid burst (&lt;=500 ms) nor a long human pause (&gt;=5.0 s).</p>
+              </div>
+              <div class="rule-row">
+                <div class="rule-row-head">
+                  <span>rule_d_interactive</span>
+                  <span class="rule-verdict is-fired">HUMAN · MODERATE (+1.5)</span>
+                </div>
+                <p class="rule-reason">Executed on interactive terminal pts/0.</p>
+              </div>
+            </div>
+
+            <div class="score-bar" id="insp-score">
+              Weighted Decision: Human = 1.5 pts | Agent = 0.0 pts -> Single MODERATE signal -> Human (Medium Confidence)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Real Workbench Screenshots + Lightbox -->
+    <section id="case-evidence" class="section-gallery">
+      <div class="wrap-wide">
+        <div class="section-head">
+          <span class="eyebrow">Verified Desktop Workbench</span>
+          <h2>Real captures from the offline local examiner UI.</h2>
+          <p class="lede">
+            When you launch AgentTrace.exe on Windows, it runs 100% locally on loopback (127.0.0.1) with zero external telemetry. Select any screenshot to inspect full-resolution evidence views.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="/assets/workbench_intake.jpg" data-lightbox-title="Mode B Live Evidence Intake & Volatile /proc Capture">
+              <img src="/assets/workbench_intake.jpg" alt="AgentTrace Evidence Intake screen showing Mode B live volatile process capture of openclaw-gateway on port 18789" loading="lazy" width="1280" height="720">
+            </button>
+            <figcaption class="shot-cap">
+              <div class="shot-cap-title">01 · Evidence Intake &amp; Volatile /proc Detection</div>
+              <p class="shot-cap-desc">Verifies SHA-256 pre/post hashes across 48 files and surfaces headless openclaw-gateway listening on 127.0.0.1:18789.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="/assets/workbench_attribution.jpg" data-lightbox-title="Human vs AI Agent Split Attribution Summary">
+              <img src="/assets/workbench_attribution.jpg" alt="AgentTrace Human vs Agent split dashboard displaying categorized actions and Last 30m incident window" loading="lazy" width="1280" height="720">
+            </button>
+            <figcaption class="shot-cap">
+              <div class="shot-cap-title">02 · Human vs AI Agent Activity Breakdown</div>
+              <p class="shot-cap-desc">Separates interactive SSH/GUI file edits from autonomous OpenClaw prompts, tool calls, and file deletions with a Last 30m filter.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="/assets/workbench_proof_live.jpg" data-lightbox-title="Chain of Custody, 1-Byte Tamper Test & Signal 4 Alerts">
+              <img src="/assets/workbench_proof_live.jpg" alt="AgentTrace Forensic Proof panel displaying SHA-256 integrity verification, 1-byte tamper test, and Signal 4 history-clearing alert" loading="lazy" width="1280" height="720">
+            </button>
+            <figcaption class="shot-cap">
+              <div class="shot-cap-title">03 · Chain of Custody &amp; Signal 4 Anti-Forensics</div>
+              <p class="shot-cap-desc">Displays cryptographic verification, safe isolated 1-byte tamper simulation (Exit Code 2), and HIGH history-clearing alerts.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-src="/assets/workbench_proof_ext4.jpg" data-lightbox-title="Mode A Unmounted Ext4 Superblock & Deleted Inode Recovery">
+              <img src="/assets/workbench_proof_ext4.jpg" alt="AgentTrace Mode A Ext4 disk analysis showing kali_forensic magic 0xEF53 and recovered deleted Inodes 87 and 88" loading="lazy" width="1280" height="720">
+            </button>
+            <figcaption class="shot-cap">
+              <div class="shot-cap-title">04 · Mode A Unmounted Ext4 &amp; Deleted Inodes</div>
+              <p class="shot-cap-desc">Parses raw kali_case_image.dd without mounting, confirming magic 0xEF53 and recovering unlinked Inodes 87 &amp; 88.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Full-Bleed Contrast Download & Verification Center -->
+    <section id="download" class="section-download">
+      <div class="wrap-mid">
+        <div class="section-head">
+          <span class="eyebrow">Standalone Windows Distribution</span>
+          <h2>Install AgentTrace in one click — no Python required.</h2>
+          <p class="lede">
+            Both packages bundle the full Dual-Mode Forensic Engine, 9 streaming parsers, rule configuration, and offline local web workbench. Verify the SHA-256 digest before running.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-box is-primary">
+            <div>
+              <span class="dl-meta">RECOMMENDED · WINDOWS 10 / 11 (64-BIT) · 23.68 MB</span>
+              <h3 style="margin-top: 8px;">Windows Setup Installer (.exe)</h3>
+              <p class="dl-desc">Modern Inno Setup wizard. Installs to your user profile (no admin required), creates Start Menu &amp; Desktop shortcuts, adds <code>AgentTrace</code> to PATH, and includes a clean Uninstaller.</p>
+            </div>
+            <div>
+              <div class="hash-strip">
+                SHA-256: <span id="setup-sha">eaeda5cdeefe6ed6d2ba847a6c021857382fe21bf957921c9b303a1129d14cc3</span>
+              </div>
+              <div class="dl-actions" style="margin-top: 14px;">
+                <a class="btn btn-primary" href="/download/AgentTrace-Setup-v0.1.0-win64.exe">Download Setup Installer</a>
+                <button type="button" class="btn btn-dark-ghost btn-sm" data-copy-target="setup-sha">Copy SHA-256</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-box">
+            <div>
+              <span class="dl-meta">ZERO-INSTALL USB EDITION · 64-BIT · 22.09 MB</span>
+              <h3 style="margin-top: 8px;">Portable Single-File Executable (.exe)</h3>
+              <p class="dl-desc">Copy directly onto an incident-response USB drive. Double-click to open the Offline Workbench at <code>http://127.0.0.1:8765</code>, or invoke CLI flags directly in PowerShell.</p>
+            </div>
+            <div>
+              <div class="hash-strip">
+                SHA-256: <span id="portable-sha">66df93c203689acad85ead94f0ffa102c67a28873a940faae4c23712d94d8d50</span>
+              </div>
+              <div class="dl-actions" style="margin-top: 14px;">
+                <a class="btn btn-primary" href="/download/AgentTrace-Portable-v0.1.0-win64.exe">Download Portable .exe</a>
+                <button type="button" class="btn btn-dark-ghost btn-sm" data-copy-target="portable-sha">Copy SHA-256</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="verify-steps">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <h3>Verify Integrity &amp; Run Offline Demo in PowerShell</h3>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <a class="btn btn-dark-ghost btn-sm" href="/download/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
+              <button type="button" class="btn btn-dark-ghost btn-sm" data-copy-target="ps-verify-cmd">Copy Commands</button>
+            </div>
+          </div>
+          <pre id="ps-verify-cmd"># 1. Verify cryptographic SHA-256 digest before executing
+Get-FileHash .\AgentTrace-Setup-v0.1.0-win64.exe -Algorithm SHA256
+
+# 2. Double-click AgentTrace from Desktop / Start Menu to open http://127.0.0.1:8765
+# 3. Or run CLI commands directly from PowerShell:
+AgentTrace.exe --version
+AgentTrace.exe demo --out .\out_demo
+AgentTrace.exe --image D:\evidence\kali_case_image.dd --user kali</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide footer-inner">
+      <div>
+        <strong style="color: var(--ink-primary); font-family: var(--font-display);">AgentTrace · Dual-Mode Linux Forensic Attribution</strong>
+        <p class="footer-disclaimer">
+          Advisory Forensic Notice: AgentTrace outputs deterministic, evidence-backed advisory statements (Human, Agent, or Unclear) linked to source files and SHA-256 digests. Labels are investigative evidence statements, not legal proof of human intent.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="/download/AgentTrace-Setup-v0.1.0-win64.exe">Windows Installer</a>
+        <a href="/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a href="https://github.com/Cris2ian0/agenttrace-releases/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native accessible <dialog> Lightbox (closes on Escape) -->
+  <dialog id="img-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title" style="font-family: var(--font-display);">Workbench Capture</strong>
+      <button type="button" id="lightbox-close" class="btn btn-secondary btn-sm" aria-label="Close full-size screenshot preview">Close</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
